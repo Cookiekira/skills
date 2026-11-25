@@ -1,27 +1,26 @@
 ---
-name: ship
-description: "Implement a ticket in its own worktree, ablate speculative defenses and shallow abstractions, loop a cross-model thermo-nuclear review in Herdr, Rex, or Paseo until PASS, show before/after UI screenshots, then open the PR."
+name: ship-pr
+description: "Implement a ticket in its own worktree, ablate speculative defenses and shallow abstractions, loop a cross-model thermo-nuclear review in Herdr, Rex, or Paseo until PASS, show UI screenshots, then open the PR."
 disable-model-invocation: true
 ---
 
 # Ship
 
-Start in a worktree for the ticket or short task the user gave you.
+Start in a worktree for the ticket or short task the user gave you. For a ticket, read it with `gh issue view <n>` and state its title.
 
 ## 1. Open the worktree
 
 If this checkout is a linked worktree, go to step 2. Otherwise, open one below and do every later step in it.
 
-For a new worktree, read the ticket with `gh issue view <n>` and state its title. Use `<ticket number>-<two-word slug>` as the label. For a short task, use a two to four word slug. Name the branch using the repo's convention.
+Use `<ticket number>-<two-word slug>` as the label. For a short task, use a two to four word slug. Name the branch using the repo's convention.
 
-- **Paseo.** If `PASEO_AGENT_ID` is set, follow [Paseo workspace setup](paseo.md#workspace).
+- **Paseo.** If `PASEO_WORKSPACE_ID` is set, follow [Paseo workspace setup](paseo.md#workspace).
 - **Other environments.** Run `<skill dir>/worktree.sh <label> <branch>` and enter the worktree it prints.
 
 ## 2. Implement
 
-1. If the user gave a ticket and you have yet to read it, run `gh issue view <n>` and state its title.
-2. In a new worktree, run `<skill dir>/link-env.sh`, install dependencies with the repo's package manager, and run the generation steps the repo's CI runs before its checks.
-3. Implement the ticket under the repo's `AGENTS.md`. Check the acceptance criteria, validate, and commit. To **validate**, run the repo's validation commands over every file the branch changes, committed or not, so callers and tests outside the latest edit run too.
+1. In a new worktree, run `<skill dir>/link-env.sh`, install dependencies with the repo's package manager, and run the generation steps the repo's CI runs before its checks.
+2. Implement the ticket under the repo's `AGENTS.md`. Check the acceptance criteria, validate, and commit. To **validate**, run the repo's validation commands over every file the branch changes, committed or not, so callers and tests outside the latest edit run too.
 
 ## 3. Ablate
 
@@ -37,7 +36,7 @@ Start one unattended reviewer for the ticket with its bypass-approvals flag or m
 
 - **Herdr.** If `HERDR_ENV=1`, follow [Herdr reviewer setup](herdr.md).
 - **Rex.** If `REX_SESSION` is set, follow [Rex reviewer setup](rex.md).
-- **Paseo.** If `PASEO_AGENT_ID` is set, follow [Paseo reviewer setup](paseo.md#reviewer).
+- **Paseo.** If `PASEO_WORKSPACE_ID` is set, follow [Paseo reviewer setup](paseo.md#reviewer).
 
 ### Run a round
 
@@ -60,13 +59,13 @@ Give the reviewer the worktree path, HEAD SHA, ticket number if available, and o
 Continue at step 6 if the diff changes no rendered UI.
 
 1. Send the reviewer [the screenshot prompt](ui-shots.md) using the same send and wait steps as a review round.
-2. Verify that each changed screen has a before and after shot and that the after shot shows the intended change.
-3. Open all shots for the user with one `open` call.
+2. Open every PNG the reviewer names with one `open` call. The user judges the shots; you read only the reviewer's reply, and re-send the prompt for any shot it names as missing.
+3. For a retake after a fix, re-send the same prompt with "What changed" narrowed to the screens to retake.
 
 ## 6. Open the PR
 
 1. Write the body with the `pr` skill, push the branch, and run `gh pr create`.
-2. Run `gh pr checks --watch` and fix failures until CI passes.
+2. Run `gh pr checks --watch` and fix failures until CI passes. Checks take up to a minute to register, and until then the command exits at once with `no checks reported`; poll `gh pr checks` until it lists them, then watch.
 3. Report the PR URL, review round count, and any declined findings with reasons.
 
-Merge only when the user asks.
+Merge only when the user asks. To merge and release to production, follow the `deploy` skill.
