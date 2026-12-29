@@ -1,0 +1,10 @@
+#!/bin/sh
+# After `git config core.hooksPath .githooks`, pushing main to origin also
+# publishes the pushed skills to Amp. A failed sync never blocks the push.
+[ "$1" = origin ] || exit 0
+while read -r _ local_sha remote_ref _; do
+	[ "$remote_ref" = refs/heads/main ] || continue
+	"$(git rev-parse --show-toplevel)/scripts/sync-amp.sh" "$local_sha" ||
+		echo "Amp skills sync failed; rerun scripts/sync-amp.sh" >&2
+done
+exit 0
