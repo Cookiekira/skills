@@ -4,12 +4,12 @@ Agent skills by [@Cookiekira](https://github.com/Cookiekira), installable with t
 
 ```sh
 npx skills add Cookiekira/skills            # pick from the list
-npx skills add Cookiekira/skills -s ship -g # one skill, user-level
+npx skills add Cookiekira/skills -s cross-review -g # one skill, user-level
 ```
 
 | Skill | What it does | Needs |
 | --- | --- | --- |
-| [`ship-pr`](skills/ship-pr) | Takes one ticket to an open, green PR: implement, ablate speculative defenses, loop a cross-model review in Paseo or an Amp thread until it passes, show before/after UI screenshots, open the PR. Invoke with `/ship-pr #123`. | `gh`, Paseo or Amp, the `pr` and `thermo-nuclear-code-quality-review` skills |
+| [`cross-review`](skills/cross-review) | Cuts a change to its smallest correct diff with an ablation study, then loops a reviewer on the other model family in an Amp subagent until it passes. | Amp, the `thermo-nuclear-code-quality-review` skill |
 | [`flow-shot`](skills/flow-shot) | Stitches screenshots into one image with captioned panels, numbered click targets, and arrows showing the order of operations. Invoke with `/flow-shot`. | macOS, Python 3 with Pillow |
 
-Both skills are user-invoked (`disable-model-invocation: true`): the agent runs them only when you type their name.
+`flow-shot` is user-invoked (`disable-model-invocation: true`): the agent runs it only when you type its name.
